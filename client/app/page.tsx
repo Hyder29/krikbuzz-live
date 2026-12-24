@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const API = "http://localhost:5000/api";
+const API = "https://krikbuzz-live-fjsk.onrender.com/api";;
 const MATCH_ID = "demo";
 
 type Score = {
@@ -204,7 +204,7 @@ export default function Home() {
         if (cancelled) return;
 
         const currentSocket = new WebSocket(
-          `ws://localhost:5000/ws?matchId=${MATCH_ID}&since=${lastSeqRef.current}`
+         `wss://krikbuzz-live-fjsk.onrender.com/ws?matchId=${MATCH_ID}&since=${lastSeqRef.current}`
         );
         socket = currentSocket;
 
