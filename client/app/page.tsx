@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const API = "https://krikbuzz-live-fjsk.onrender.com/api";;
+const API = "https://krikbuzz-live-fjsk.onrender.com/api";
 const MATCH_ID = "demo";
 
 type Score = {
@@ -479,7 +479,75 @@ export default function Home() {
     : "0.0";
 
   return (
-    <main className="min-h-screen bg-[#080d19] text-white">
+    <main className="krikbuzz-shell min-h-screen bg-[#080d19] text-white">
+      <style>{`
+        .krikbuzz-shell {
+          min-height: 100vh;
+          background:
+            radial-gradient(ellipse at 12% 0%, rgba(16,185,129,.13), transparent 34%),
+            radial-gradient(ellipse at 92% 12%, rgba(14,165,233,.09), transparent 30%),
+            #070b14;
+          color: #f8fafc;
+        }
+        .krikbuzz-shell > header {
+          position: sticky; top: 0; z-index: 50;
+          background: rgba(7,11,20,.82);
+          border-bottom: 1px solid rgba(148,163,184,.14);
+          backdrop-filter: blur(18px);
+        }
+        .krikbuzz-shell > header > div { min-height: 76px; }
+        .krikbuzz-shell > header h1 { letter-spacing: -.045em; }
+        .krikbuzz-shell > header h1 + p { font-size: 9px; }
+        .krikbuzz-shell > header div div:first-child > div:first-child {
+          border-radius: 15px;
+          background: linear-gradient(145deg,#6ee7b7,#10b981 58%,#0f766e);
+          box-shadow: 0 8px 28px rgba(16,185,129,.2);
+        }
+        .krikbuzz-shell > div { padding-top: 42px; }
+        .krikbuzz-shell h2 { letter-spacing: -.055em; line-height: 1.04; }
+        .krikbuzz-shell h2 + p { max-width: 620px; line-height: 1.7; }
+        .krikbuzz-shell section {
+          border-color: rgba(148,163,184,.15) !important;
+          box-shadow: 0 18px 55px rgba(0,0,0,.16);
+        }
+        .krikbuzz-shell section:not(:first-of-type) > div,
+        .krikbuzz-shell section > div.rounded-2xl {
+          border-color: rgba(148,163,184,.13);
+        }
+        .krikbuzz-shell section h3 { letter-spacing: -.025em; }
+        .krikbuzz-shell nav {
+          position: sticky; top: 76px; z-index: 35;
+          padding: 12px 0 14px;
+          background: linear-gradient(180deg,rgba(7,11,20,.97),rgba(7,11,20,.88));
+          backdrop-filter: blur(14px);
+          border-color: rgba(148,163,184,.14);
+          overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none;
+        }
+        .krikbuzz-shell nav::-webkit-scrollbar { display:none; }
+        .krikbuzz-shell nav button { flex: 0 0 auto; border: 1px solid rgba(148,163,184,.12); }
+        .krikbuzz-shell button { transition: transform .18s ease, filter .18s ease, background .18s ease; }
+        .krikbuzz-shell button:hover { filter: brightness(1.08); }
+        .krikbuzz-shell button:active { transform: scale(.98); }
+        .krikbuzz-shell input, .krikbuzz-shell textarea, .krikbuzz-shell select {
+          min-height: 46px; border-color: rgba(148,163,184,.2) !important;
+          background-color: rgba(2,6,23,.58) !important;
+          color: #f8fafc; transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .krikbuzz-shell textarea { min-height: 110px; }
+        .krikbuzz-shell input:focus, .krikbuzz-shell textarea:focus, .krikbuzz-shell select:focus {
+          border-color: rgba(52,211,153,.75) !important;
+          box-shadow: 0 0 0 3px rgba(16,185,129,.11); outline: none;
+        }
+        .krikbuzz-shell footer { border-top: 1px solid rgba(148,163,184,.1); }
+        @media (max-width: 640px) {
+          .krikbuzz-shell > div { padding-top: 30px; }
+          .krikbuzz-shell h2 { font-size: 2.55rem; }
+          .krikbuzz-shell section:first-of-type { border-radius: 24px; }
+          .krikbuzz-shell nav { top: 76px; margin-left: -1.25rem; margin-right: -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+          .krikbuzz-shell .match-scoreboard { padding: 1.1rem; }
+          .krikbuzz-shell .match-scoreboard > div.relative.my-6 { margin-top: 1.1rem; margin-bottom: 1.1rem; }
+        }
+      `}</style>
       {/* HEADER */}
       <header className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-5">
@@ -542,93 +610,87 @@ export default function Home() {
         </div>
 
         {/* SCOREBOARD */}
-        <section className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#14263b] to-[#102b30] p-6 shadow-2xl sm:p-10">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span className="rounded-md bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-400">
-                ● LIVE MATCH
-              </span>
+        <section className="match-scoreboard relative overflow-hidden rounded-3xl border border-emerald-300/15 bg-gradient-to-br from-[#13283c] via-[#102638] to-[#0d302f] p-5 shadow-2xl sm:p-8">
+          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-sky-400/10 blur-3xl" />
 
-              <h3 className="mt-4 text-2xl font-bold">
+          <div className="relative flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-rose-400/20 bg-rose-400/10 px-3 py-1.5 text-[11px] font-extrabold tracking-wide text-rose-300">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" /> LIVE MATCH
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-slate-300">T20 · 20 OVERS</span>
+              </div>
+              <h3 className="mt-3 text-xl font-extrabold tracking-tight sm:text-2xl">
                 {score?.title || "India vs Australia"}
               </h3>
-
-              <p className="mt-1 text-sm text-slate-400">
-                T20 Demo Match · 20 Overs
-              </p>
+              <p className="mt-1 text-xs text-slate-400">Live demo match centre</p>
             </div>
-
-            <p className="text-sm text-slate-400">
-              Match ID <strong className="text-white">demo</strong>
-            </p>
+            <div className="rounded-xl border border-white/10 bg-slate-950/20 px-4 py-2 text-right">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Match ID</p>
+              <p className="mt-0.5 text-sm font-bold text-slate-100">demo</p>
+            </div>
           </div>
 
           {loading ? (
-            <div className="py-20 text-center text-slate-400">
+            <div className="relative py-16 text-center text-sm text-slate-400">
+              <span className="mr-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-emerald-400/30 border-t-emerald-400 align-[-3px]" />
               Loading live score...
             </div>
           ) : score ? (
             <>
-              <div className="my-12 grid items-center gap-8 md:grid-cols-[1fr_auto_1fr]">
-                <div>
-                  <p className="text-sm font-bold tracking-widest text-slate-300">
-                    {score.battingTeam?.toUpperCase()}
-                  </p>
-
-                  <p className="mt-2 text-sm text-slate-400">
-                    {score.inningsLabel}
-                  </p>
-
-                  <p className="mt-3 text-6xl font-black sm:text-7xl">
-                    {score.runs}
-                    <span className="text-3xl text-slate-400">
-                      /{score.wickets}
-                    </span>
-                  </p>
-
-                  <p className="mt-2 text-sm text-slate-400">
-                    {score.overs} Overs · RR{" "}
-                    {Number(score.runRate).toFixed(2)}
-                  </p>
+              <div className="relative my-6 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr] md:gap-4">
+                <div className="rounded-2xl border border-emerald-300/20 bg-slate-950/25 p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-xs font-extrabold tracking-[0.16em] text-emerald-200">{score.battingTeam?.toUpperCase()}</p>
+                    <span className="rounded-full bg-emerald-300/10 px-2.5 py-1 text-[10px] font-bold text-emerald-300">BATTING</span>
+                  </div>
+                  <p className="mt-2 text-xs text-slate-400">{score.inningsLabel}</p>
+                  <div className="mt-2 flex flex-wrap items-baseline gap-1.5">
+                    <span className="text-6xl font-black leading-none tracking-[-0.07em] text-white sm:text-7xl">{score.runs}</span>
+                    <span className="text-3xl font-bold text-slate-400">/{score.wickets}</span>
+                  </div>
+                  <p className="mt-3 text-xs font-medium text-slate-400">{score.overs} overs completed</p>
                 </div>
 
-                <div className="hidden h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-white/5 font-black text-slate-400 md:flex">
-                  VS
+                <div className="flex items-center justify-center py-1 md:px-1">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-xs font-black tracking-widest text-slate-300 shadow-inner">VS</div>
                 </div>
 
-                <div className="md:text-right">
-                  <p className="text-sm font-bold tracking-widest text-slate-300">
-                    {score.battingTeam === "India"
-                      ? "AUSTRALIA"
-                      : "INDIA"}
-                  </p>
-
-                  <p className="mt-2 text-sm text-slate-400">
-                    Other innings
-                  </p>
-
-                  <p className="mt-3 text-4xl font-black text-slate-500">
-                    —
-                  </p>
-
-                  <p className="mt-2 text-sm text-slate-400">
-                    Current over: {currentOver}
-                  </p>
+                <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-slate-950/15 p-5 sm:p-6 md:items-end md:text-right">
+                  <p className="text-xs font-extrabold tracking-[0.16em] text-slate-300">{score.battingTeam === "India" ? "AUSTRALIA" : "INDIA"}</p>
+                  <p className="mt-2 text-xs text-slate-500">Opposition</p>
+                  <p className="mt-3 text-4xl font-black tracking-tight text-slate-500">—</p>
+                  <p className="mt-2 text-xs text-slate-400">Waiting for innings</p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-5 text-center">
-                <p className="font-bold text-emerald-400">
-                  {score.inningsLabel} · {score.battingTeam} batting
-                </p>
-
-                <p className="mt-2 text-sm text-slate-400">
-                  Live score updates automatically.
-                </p>
+              <div className="relative grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="rounded-xl border border-white/10 bg-slate-950/25 px-4 py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Overs</p>
+                  <p className="mt-1 text-lg font-extrabold text-white">{score.overs}</p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-slate-950/25 px-4 py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Run rate</p>
+                  <p className="mt-1 text-lg font-extrabold text-white">{Number(score.runRate).toFixed(2)}</p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-slate-950/25 px-4 py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Current over</p>
+                  <p className="mt-1 text-lg font-extrabold text-white">{currentOver}</p>
+                </div>
+                <div className="rounded-xl border border-emerald-300/15 bg-emerald-300/[0.07] px-4 py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300/70">Innings</p>
+                  <p className="mt-1 text-lg font-extrabold text-emerald-300">{score.inningsLabel}</p>
+                </div>
+              </div>
+              <div className="relative mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300/10 bg-emerald-300/[0.06] px-4 py-3">
+                <p className="text-xs font-semibold text-emerald-200">{score.inningsLabel} · {score.battingTeam} batting</p>
+                <p className="text-[11px] text-slate-400">Score refreshes automatically</p>
               </div>
             </>
           ) : (
-            <p className="py-16 text-center text-red-300">
+            <p className="relative py-16 text-center text-sm text-red-300">
               Unable to load score. Check your backend.
             </p>
           )}
