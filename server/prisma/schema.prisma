@@ -1,0 +1,92 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+enum UserRole {
+  FAN
+  ADMIN
+}
+
+enum PredictionBucket {
+  ZERO_TO_FIVE
+  SIX_TO_TEN
+  ELEVEN_PLUS
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  password     String
+  role         UserRole      @default(FAN)
+  predictions  Prediction[]
+  chatMessages ChatMessage[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Match {
+  id        String        @id @default(uuid())
+  title     String
+  teamA     String
+  teamB     String
+  status    String        @default("LIVE")
+  balls     Ball[]
+  predictions Prediction[]
+  chatMessages ChatMessage[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model Ball {
+  id          String   @id @default(uuid())
+  matchId     String
+  seq         Int
+  innings     Int
+  over        Int
+  ballInOver  Int
+  runs        Int      @default(0)
+  isWicket    Boolean  @default(false)
+  isLegal     Boolean  @default(true)
+  commentary  String?
+  match       Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@unique([matchId, seq])
+  @@index([matchId, seq])
+}
+
+model Prediction {
+  id        String           @id @default(uuid())
+  userId    String
+  matchId   String
+  innings   Int
+  over      Int
+  bucket    PredictionBucket
+  points    Int              @default(0)
+  isScored  Boolean          @default(false)
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  match     Match            @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  createdAt DateTime         @default(now())
+
+  @@unique([userId, matchId, innings, over])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  userId    String
+  matchId   String
+  text      String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([matchId, createdAt])
+}
