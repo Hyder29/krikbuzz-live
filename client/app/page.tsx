@@ -747,8 +747,8 @@ export default function Home() {
                 >
                   <div className="flex flex-wrap justify-between gap-2 text-xs text-emerald-300">
                     <span>
-                      Innings {ball.innings} · {ball.over}.{ball.ballInOver}
-                    </span>
+  Innings {((ball.innings - 1) % 2) + 1} · {ball.over}.{ball.ballInOver}
+</span>
 
                     <strong>
                       {ball.isWicket
