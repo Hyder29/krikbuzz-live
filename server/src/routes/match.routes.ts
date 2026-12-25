@@ -1,6 +1,7 @@
-
+import { simulateMatch } from "../controllers/admin.controller";
 import { Router } from "express";
 import { askMatch } from "../controllers/ask.controller";
+import { authenticate, requireAdmin } from "../middleware/auth.middleware";
 
 import {
   getMatches,
@@ -16,7 +17,7 @@ import {
   sendChatMessage,
 } from "../controllers/chat.controller";
 
-import { authenticate } from "../middleware/auth.middleware";
+
 
 const router = Router();
 
@@ -24,6 +25,7 @@ const router = Router();
 router.get("/", getMatches);
 router.get("/:id/balls", getMatchBalls);
 router.get("/:id/score", getMatchScoreController);
+router.post("/:id/simulate", authenticate, requireAdmin, simulateMatch);
 
 // Leaderboard
 router.get("/:id/leaderboard", getLeaderboard);
